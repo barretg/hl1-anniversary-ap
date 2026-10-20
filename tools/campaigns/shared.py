@@ -251,6 +251,11 @@ REQUIREMENT_GROUPS: dict[str, list[str]] = {
     "flashlight": ["Flashlight"],
     # Anything that reaches past arm's length: every weapon but the melee ones.
     "any_ranged": list(dict.fromkeys(RANGED_WEAPONS + HEAVY_WEAPONS + EXPLOSIVES)),
+    # Nihilanth's extras on top of the Tau cannon and the RPG it names: a third
+    # gun and a second explosive, neither of which those two can stand in for.
+    "other_gun": list(dict.fromkeys(
+        w for w in RANGED_WEAPONS + HEAVY_WEAPONS if w not in ("Tau Cannon", "RPG"))),
+    "other_explosive": [w for w in EXPLOSIVES if w != "RPG"],
 }
 
 # --- Weapon drops ---------------------------------------------------------
