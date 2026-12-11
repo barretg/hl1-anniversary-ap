@@ -14,6 +14,8 @@ seeds keep working.
 - Optionally **Opposing Force** and/or **Blue Shift** on Steam, in the same
   library as Half-Life, for a seed that includes them. Install them *before*
   running `/install`, or run it again after buying one.
+- On Linux, **Proton**, with **Half-Life and the mod's Steam entry both set to
+  the same Proton version** (see Installing). Native Linux is not supported.
 
 The mod installs as its own game folder, `hlap`, alongside `valve`. Your own
 Half-Life is never modified: the mod folder inherits every map, model and sound
@@ -32,8 +34,15 @@ and the client's `/uninstall` does exactly that.
    Properties → Launch Options), or pick **Half-Life Archipelago** from the game
    list under Custom Game.
 
-Linux users: You must be running with Proton, as native linux is currently unsupported.
-Tested with Proton Hotfix.
+6. On Linux only: **both Steam entries must use the same Proton version.** Restart
+   Steam after `/install` so the mod's entry appears in your library, then open
+   Properties > Compatibility, force a Proton version, and pick the same one for
+   each of:
+   - **Half-Life**
+   - **Half-Life Archipelago**
+
+   Proton Hotfix is the version this is tested with. If you change the version on
+   one entry, change it on the other.
 
 ## Playing
 
@@ -225,6 +234,10 @@ in, you bought it after your last `/install`; run `/install` again.
 
 **The game starts on the wrong content.** Check the launch option is `-game
 hlap`, and that `<Half-Life>/hlap/liblist.gam` exists.
+
+**On Linux, the game will not launch or does not work properly.** Check
+Properties > Compatibility on both Half-Life and Half-Life Archipelago: each must
+be forced to a Proton version, and it must be the same one (see Installing).
 
 **Checks are not being sent.** `/where` shows the bridge path; both `ap_in.txt`
 and `ap_out.txt` should be there and recently modified. If the client logs a data
