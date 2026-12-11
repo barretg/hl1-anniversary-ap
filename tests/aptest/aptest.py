@@ -1686,6 +1686,18 @@ def btest_scenarios(data: CheckData) -> list[Scenario]:
                 "!pass if they opened and you got through, else !fail saying",
                 "whether they started open and what the guard did.",
             ])))
+    # Checks only the displacer reaches, which read as missed without a label.
+    if data.chapter_of("of3a4") is not None:
+        out.append(Scenario(
+            title="btest: tracker labels the displacer's checks",
+            map="of3a4", steps="\n".join([
+                "!tracker crush, then open the console: part 1's Healing Pool,",
+                "Battery 1 and Battery 2 end '[needs Displacer Cannon]'.",
+                "!tracker office: nothing there has that label.",
+                "!menu, 3, Part 1: the same three checks have the label, uncut,",
+                "and every entry and 0. Exit still fit on the page.",
+                "!pass, or !fail <what was different>.",
+            ])))
     return out
 
 

@@ -166,6 +166,11 @@ bool Collected(const Location& location);
 // game rather than to the map it is anchored on.
 bool IsWeaponCheck(const Location& location);
 
+// What the tracker puts after a check's name: " [needs Displacer Cannon]" when
+// nothing else reaches it, since those rooms are otherwise easy to take for
+// missed. "" for every other check.
+std::string AccessLabel(const Location& location);
+
 // `Find`'s answer for one location, by id.
 void FindById(long id);
 

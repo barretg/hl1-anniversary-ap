@@ -401,7 +401,8 @@ void Build(Page page) {
                         continue;
                     }
                     const long id = location->id;
-                    g_entries.push_back({(done ? "[done] " : "") + ShortName(location->name),
+                    g_entries.push_back({(done ? "[done] " : "") + ShortName(location->name) +
+                                             AccessLabel(*location),
                                          [id] { TraceById(id); }, done});
                 }
             }

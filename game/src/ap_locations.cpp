@@ -1676,6 +1676,17 @@ bool IsWeaponCheck(const Location& location) {
     return location.type == TriggerType::WeaponPickup && !location.sources.empty();
 }
 
+std::string AccessLabel(const Location& location) {
+    // A whole " and " term, not a substring: the any-ranged-weapon checks list
+    // the displacer as one " or " choice among many.
+    const std::string item = "Displacer Cannon";
+    if ((" and " + location.needs + " and ").find(" and " + item + " and ") ==
+        std::string::npos) {
+        return "";
+    }
+    return " [needs " + item + "]";
+}
+
 void FindById(long id) {
     CBasePlayer* player = Player();
     if (player == nullptr) {
@@ -1781,7 +1792,8 @@ void Tracker(const std::string& map_filter) {
 
             for (size_t i = 0; i < on_map.size(); ++i) {
                 Say(std::string("    ") +
-                    (Collected(*on_map[i]) ? "[x] " : "[ ] ") + on_map[i]->name);
+                    (Collected(*on_map[i]) ? "[x] " : "[ ] ") + on_map[i]->name +
+                    AccessLabel(*on_map[i]));
             }
         }
     }
