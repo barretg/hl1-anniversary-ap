@@ -2419,8 +2419,9 @@ CAMPAIGN_SEEDS = [
 def kept_seeds(data: CheckData) -> list[tuple[str, str]]:
     """`(seed name, scenario title)` for every kept seed: each Half-Life
     chapter in total shuffle, in campaign order, then the whole campaign in
-    each mode. A chapter's seed also holds Anomalous Materials, where the suit
-    is and so the only start, and the goal chapter, which has none of its own."""
+    each mode. A chapter's seed also holds Anomalous Materials, a start that
+    needs nothing in hand where most chapters gate on a weapon, and the goal
+    chapter, which has none of its own."""
     chapters = [c for c in data.chapters if c.campaign == "half_life"]
     out = [(f"chapter_{c.key}_total", f"Transition: {c.name}, a total seed")
            for c in chapters[1:-1]]
