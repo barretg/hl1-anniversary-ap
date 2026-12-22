@@ -22,6 +22,7 @@
 #include "ap_main.h"
 #include "ap_state.h"
 #include "ap_text.h"
+#include "ap_transitions.h"
 #include "ap_warpsave.h"
 
 namespace ap {
@@ -237,6 +238,12 @@ bool Finished(const Chapter& chapter) {
 
 }  // namespace
 
+bool WarpReachable(const Chapter& chapter) {
+    // Transitions mode: a warp is a way back, so only to chapters already
+    // walked into (7.4). Their first map's arrival check says so.
+    return !TransitionsMode() || chapter.maps.empty() || Visited(chapter.maps.front());
+}
+
 bool ChapterIsOpen(const Chapter& chapter) {
     const Snapshot& state = State();
     if (state.ChapterOpen(chapter.key)) {
@@ -309,6 +316,12 @@ bool MissionOpen(const Chapter& chapter, bool on_screen) {
         return false;
     }
 
+    if (!WarpReachable(chapter)) {
+        Refuse(on_screen, "You have not reached " + chapter.name +
+                              " yet. Warps only go where this run has been.");
+        return false;
+    }
+
     return true;
 }
 
@@ -369,6 +382,9 @@ const char* StatusOf(const Chapter& chapter) {
     }
     if (!Installed(chapter)) {
         return "not installed";
+    }
+    if (!WarpReachable(chapter)) {
+        return "not reached";
     }
     if (chapter.is_goal) {
         return ChapterIsOpen(chapter) ? "OPEN" : "sealed";
@@ -550,7 +566,11 @@ void Warp(const std::string& argument) {
 
     if (request.part <= 1) {
         Notify(std::string("Warping to ") + chapter->name + ".");
-        GoTo(chapter->maps.front());
+        if (TransitionsMode()) {
+            RequestMap(chapter->maps.front());  // fresh, at its start (7.4)
+        } else {
+            GoTo(chapter->maps.front());
+        }
         return;
     }
 
@@ -771,6 +791,7 @@ void RegisterCommands() {
     RegisterTrapCommands();
     RegisterBotCommands();
     RegisterTestCommands();
+    RegisterTransitionCommands();
     g_engfuncs.pfnAddServerCommand((char*)"ap", Cmd_Ap);
     Trace("  commands registered");
 }
@@ -929,7 +950,9 @@ void RequestMap(const std::string& map_name) {
 }
 
 void RequestLoad(const std::string& save_name, const std::string& map_name) {
-    if (save_name.empty() || map_name.empty()) {
+    // An empty map is a save whose map is not known (the aptest harness's): its
+    // arrival is not ours, so `AuthoriseMap` asks about it as for any other.
+    if (save_name.empty()) {
         return;
     }
     // `load` rather than `map`, and otherwise the same contract: one deferred
@@ -1000,6 +1023,12 @@ void RunSeamDoors() {
             std::find(listed.begin(), listed.end(),
                       std::make_pair(map, std::string(STRING(entity->pev->globalname)))) ==
                 listed.end()) {
+            continue;
+        }
+        // Only a door still at its start. Use toggles, and one already open (a
+        // level restored from its transition save) would close and fire its
+        // close target: in c1a2 that is the change level back to c1a1c.
+        if (static_cast<CBaseToggle*>(entity)->m_toggle_state != TS_AT_BOTTOM) {
             continue;
         }
         Trace(("  opening seam door " + std::string(STRING(entity->pev->globalname)))
@@ -1241,6 +1270,9 @@ bool LastRequestCold() { return g_intended_cold; }
 bool InterceptChangeLevel(const std::string& from_map, const std::string& to_map) {
     if (!Data().Loaded()) {
         return false;  // ordinary Half-Life; leave every transition alone
+    }
+    if (TransitionsMode()) {
+        return false;  // one walked world: chapter boundaries are not exits
     }
 
     const Chapter* from = Data().ChapterOfMap(from_map);

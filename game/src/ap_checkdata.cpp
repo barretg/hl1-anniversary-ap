@@ -80,6 +80,7 @@ bool CheckData::Load(const std::string& path, const std::string& extra) {
     starting_weapons.clear();
     changelevels.clear();
     seam_doors.clear();
+    transitions.clear();
     format_version = 0;
     data_version.clear();
     goal_chapter.clear();
@@ -253,6 +254,26 @@ bool CheckData::Load(const std::string& path, const std::string& extra) {
             }
         } else if (record == "O" && f.size() >= 3) {
             seam_doors.push_back(std::make_pair(f[1], f[2]));
+        } else if (record == "E" && f.size() >= 14) {
+            Transition t;
+            t.id = f[1];
+            t.map = f[2];
+            t.to = f[3];
+            t.landmark = f[4];
+            t.kind = f[6];
+            t.partner = f[7];
+            t.two_way = f[8] == "1";
+            t.yaw = static_cast<float>(atof(f[10].c_str()));
+            t.width = static_cast<float>(atof(f[11].c_str()));
+            t.height = static_cast<float>(atof(f[12].c_str()));
+            t.use_only = f[13] == "1";
+            if (f.size() >= 16) {
+                t.changetarget = f[14];
+                t.changedelay = static_cast<float>(atof(f[15].c_str()));
+            }
+            if (ParseVector(f[5], t.at) && ParseVector(f[9], t.origin)) {
+                transitions.push_back(t);
+            }
         }
         // Anything else is a record type from a newer generator. Ignored rather
         // than refused: the file is additive by design.
@@ -374,6 +395,15 @@ const Campaign& HalfLifeDefault(const std::string& goal) {
 }
 
 }  // namespace
+
+const Transition* CheckData::TransitionById(const std::string& id) const {
+    for (const Transition& transition : transitions) {
+        if (transition.id == id) {
+            return &transition;
+        }
+    }
+    return nullptr;
+}
 
 const Campaign* CheckData::CampaignByKey(const std::string& key) const {
     for (const Campaign& campaign : campaigns) {
