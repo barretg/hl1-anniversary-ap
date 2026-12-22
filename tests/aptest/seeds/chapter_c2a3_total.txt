@@ -1,0 +1,31 @@
+Again: python tools/seed_run.py --chapters 1,8 --shuffle total --difficulty standard --seed 1
+Chapters: Anomalous Materials, Apprehension, Nihilanth
+Shuffle: total
+Start map: c1a0
+Final boss: c4a3
+Played backwards: none
+
+Pairs (either way):
+  c1a0a:1        c1a0a T2   walk      at 1123 616 -64       vanilla to c1a0b
+    <> c2a3a:0        c2a3a T1   walk      at -498 -106 576      vanilla to c2a3
+  c1a0b:0        c1a0b T1   walk      at 574 984 -64        vanilla to c1a0a
+    <> c2a3a:1        c2a3a T2   walk      at 1504 1698 966      vanilla to c2a3b
+  c1a0e:0        c1a0e T1   scripted  at 1668 1074 594      vanilla to c1a0c
+    <> c2a3:1         c2a3 T2   walk      at -20 1740 1580      vanilla to c2a2g
+  c2a3:0         c2a3 T1   walk      at -558 62 576        vanilla to c2a3a
+    <> c2a3b:0        c2a3b T1   walk      at 1504 1758 938      vanilla to c2a3a
+  c2a3b:1        c2a3b T2   walk      at -640 2152 1176     vanilla to c2a3c
+    <> c2a3e:1        c2a3e T2   scripted  at 1612 -2640 2664    vanilla to c2a3d
+  c2a3c:0        c2a3c T1   walk      at 3540 1576 700      vanilla to c2a3b
+    <> c2a3d:1        c2a3d T2   scripted  at -2152 -688 852     vanilla to c2a3e
+  c2a3c:1        c2a3c T2   walk      at 2152 408 284       vanilla to c2a3d
+    <> c4a3:1         c4a3 T2   scripted  at 3208 -1514 -570    vanilla to c4a1f
+  c2a3d:0        c2a3d T1   walk      at 2256 408 284       vanilla to c2a3c
+    <> c2a3e:0        c2a3e T1   walk      at -2655 128 191      vanilla to c2a4
+
+One way (exit > arrival):
+
+Backtrack orbs (at > leads to):
+
+Inert (does nothing):
+  c1a0:0         c1a0 T1   scripted  at 425 319 -95        vanilla to c0a0e

@@ -233,6 +233,33 @@ def test_seed_scenario_publishes_its_slot_data(data, tmp_path) -> None:
     assert snap["chapters"] == seed["transition_chapters"]
 
 
+def test_kept_seeds_name_real_transitions_and_cover_their_chapters(data) -> None:
+    """Each kept seed (`tools/seed_run.py --keep`) is a transitions seed over
+    the data as it is now: stale ones are generated again."""
+    ids = {t.id: t for t in data.transitions}
+    chapter_of = {m: c.key for c in data.chapters for m in c.maps}
+    kept = aptest.kept_seeds(data)
+    assert len({title for _, title in kept}) == len(kept)
+    for name, title in kept:
+        seed = aptest.load_seed(name)
+        pairs = [t for pair in seed["transition_pairs"] for t in pair]
+        ways = list(seed["one_way_transitions"])
+        named = (pairs + ways + list(seed["one_way_transitions"].values())
+                 + seed["inert_transitions"]
+                 + [t for kv in seed["backtrack_orbs"].items() for t in kv])
+        assert set(named) <= set(ids), name
+        # A transition leaves by one pairing only.
+        assert len(pairs + ways) == len(set(pairs + ways)), name
+        assert seed["progression_mode"] == "transitions", name
+        assert chapter_of[seed["start_map"]] in seed["transition_chapters"], name
+        if name.startswith("chapter_"):
+            key = name[len("chapter_"):-len("_total")]
+            assert key in seed["transition_chapters"], name
+        scenario = aptest.kept_seed_scenario(name, title)
+        assert scenario.seed == seed and scenario.map == seed["start_map"]
+        assert (aptest.Path(aptest.__file__).parent / "seeds" / f"{name}.txt").is_file()
+
+
 def test_workshop_orb_and_door_are_kept_and_published(data, tmp_path, monkeypatch) -> None:
     monkeypatch.setattr(aptest, "WORKSHOP", tmp_path / "workshop.json")
     seed = aptest.load_seed("first_step_area")

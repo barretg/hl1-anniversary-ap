@@ -1,0 +1,43 @@
+Again: python tools/seed_run.py --chapters 1,7 --shuffle total --difficulty standard --seed 1
+Chapters: Anomalous Materials, On A Rail, Nihilanth
+Shuffle: total
+Start map: c1a0
+Final boss: c4a3
+Played backwards: none
+
+Pairs (either way):
+  c1a0a:1        c1a0a T2   walk      at 1123 616 -64       vanilla to c1a0b
+    <> c2a2a:1        c2a2a T2   drivable  at -2996 -344 -100    vanilla to c2a2
+  c1a0b:0        c1a0b T1   walk      at 574 984 -64        vanilla to c1a0a
+    <> c2a2a:2        c2a2a T3   walk      at -3112 400 136      vanilla to c2a2b1
+  c1a0e:0        c1a0e T1   scripted  at 1668 1074 594      vanilla to c1a0c
+    <> c2a2:0         c2a2 T1   walk      at -2460 -2216 -1272  vanilla to c2a1
+  c2a2:1         c2a2 T2   walk      at -1096 -1564 -1904  vanilla to c2a2a
+    <> c2a2b1:0       c2a2b1 T1   walk      at -2880 400 136      vanilla to c2a2a
+  c2a2a:0        c2a2a T1   walk      at 610 712 76         vanilla to c2a2b2
+    <> c2a2g:2        c2a2g T3   fall      at -1910 -3706 -316   vanilla to c2a2f
+  c2a2b1:1       c2a2b1 T2   drivable  at -1452 -2374 1092   vanilla to c2a2c
+    <> c2a2b2:0       c2a2b2 T1   walk      at 378 840 76         vanilla to c2a2a
+  c2a2b1:2       c2a2b1 T3   walk      at -1736 -2670 1294   vanilla to c2a2c
+    <> c2a2g:3        c2a2g T4   fall      at -1644 -3412 -312   vanilla to c2a2f
+  c2a2c:0        c2a2c T1   drivable  at -1452 -2038 1092   vanilla to c2a2b1
+    <> c2a2f:1        c2a2f T2   fall      at 198 246 -96        vanilla to c2a2g
+  c2a2c:1        c2a2c T2   walk      at -2012 -2666 1272   vanilla to c2a2b1
+    <> c2a2h:0        c2a2h T1   scripted  at -54 -416 -620      vanilla to c2a2g
+  c2a2c:2        c2a2c T3   walk      at -1004 -424 1076    vanilla to c2a2d
+    <> c2a2e:0        c2a2e T1   walk      at -56 2382 -564      vanilla to c2a2d
+  c2a2d:0        c2a2d T1   walk      at -3208 1810 -564    vanilla to c2a2e
+    <> c4a3:1         c4a3 T2   scripted  at 3208 -1514 -570    vanilla to c4a1f
+  c2a2d:1        c2a2d T2   walk      at 3604 2508 -272     vanilla to c2a2c
+    <> c2a2e:1        c2a2e T2   walk      at -524 -2836 560     vanilla to c2a2f
+  c2a2f:0        c2a2f T1   drivable  at -3000 -972 -160    vanilla to c2a2e
+    <> c2a2g:0        c2a2g T1   walk      at 1732 -1917 -1432   vanilla to c2a3
+  c2a2f:2        c2a2f T3   walk      at 464 540 -100       vanilla to c2a2g
+    <> c2a2g:1        c2a2g T2   scripted  at -54 -416 -620      vanilla to c2a2h
+
+One way (exit > arrival):
+
+Backtrack orbs (at > leads to):
+
+Inert (does nothing):
+  c1a0:0         c1a0 T1   scripted  at 425 319 -95        vanilla to c0a0e

@@ -1,0 +1,29 @@
+Again: python tools/seed_run.py --chapters 1,10 --shuffle total --difficulty standard --seed 1
+Chapters: Anomalous Materials, Questionable Ethics, Nihilanth
+Shuffle: total
+Start map: c1a0
+Final boss: c4a3
+Played backwards: none
+
+Pairs (either way):
+  c1a0a:1        c1a0a T2   walk      at 1123 616 -64       vanilla to c1a0b
+    <> c2a4f:1        c2a4f T2   walk      at 8 576 136          vanilla to c2a4e
+  c1a0b:0        c1a0b T1   walk      at 574 984 -64        vanilla to c1a0a
+    <> c2a4f:0        c2a4f T1   walk      at 960 200 176        vanilla to c2a4e
+  c1a0b:2        c1a0b T3   walk      at 1393 -205 -287     vanilla to c1a0e
+    <> c2a4d:1        c2a4d T2   walk      at 2248 1376 -208     vanilla to c2a4c
+  c1a0e:0        c1a0e T1   scripted  at 1668 1074 594      vanilla to c1a0c
+    <> c4a3:1         c4a3 T2   scripted  at 3208 -1514 -570    vanilla to c4a1f
+  c1a0e:1        c1a0e T2   walk      at 1250 -200 -266     vanilla to c1a0b
+    <> c2a4g:1        c2a4g T2   walk      at -1280 -2136 168    vanilla to c2a5
+  c2a4e:1        c2a4e T2   walk      at -296 1888 304      vanilla to c2a4f
+    <> c2a4g:0        c2a4g T1   walk      at 0 -936 184         vanilla to c2a4e
+  c2a4e:2        c2a4e T3   walk      at 0 -1240 184        vanilla to c2a4g
+    <> c2a4e:3        c2a4e T4   scripted  at -1536 2112 200     vanilla to c2a4f
+
+One way (exit > arrival):
+
+Backtrack orbs (at > leads to):
+
+Inert (does nothing):
+  c1a0:0         c1a0 T1   scripted  at 425 319 -95        vanilla to c0a0e

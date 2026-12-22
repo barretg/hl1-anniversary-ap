@@ -2399,7 +2399,59 @@ def transition_scenarios(data: CheckData, game_root: Path) -> list[Scenario]:
             "!pass, or !fail <what was different>.",
         ])))
 
+    # The playtest of each chapter (9.3 step 6) and of the whole campaign, on
+    # seeds kept by `tools/seed_run.py --keep`.
+    out += [kept_seed_scenario(name, title) for name, title in kept_seeds(data)]
+
     return out
+
+
+# Whole campaign seeds kept for `--transition`: `(seed name, what it is)`.
+CAMPAIGN_SEEDS = [
+    ("campaign_area", "area"),
+    ("campaign_chapter_maps", "chapter maps"),
+    ("campaign_total", "total"),
+    ("campaign_area_reverse", "area, reverse allowed"),
+    ("campaign_total_chaotic", "total, chaotic"),
+]
+
+
+def kept_seeds(data: CheckData) -> list[tuple[str, str]]:
+    """`(seed name, scenario title)` for every kept seed: each Half-Life
+    chapter in total shuffle, in campaign order, then the whole campaign in
+    each mode. A chapter's seed also holds Anomalous Materials, where the suit
+    is and so the only start, and the goal chapter, which has none of its own."""
+    chapters = [c for c in data.chapters if c.campaign == "half_life"]
+    out = [(f"chapter_{c.key}_total", f"Transition: {c.name}, a total seed")
+           for c in chapters[1:-1]]
+    return out + [(name, f"Transition: the whole campaign, {what}")
+                  for name, what in CAMPAIGN_SEEDS]
+
+
+def kept_seed_scenario(name: str, title: str) -> Scenario:
+    seed = load_seed(name)
+    spoiler = Path(__file__).parent / "seeds" / f"{name}.txt"
+    return Scenario(
+        title=title, map=seed["start_map"], entry="", seed=seed,
+        steps="\n".join([
+            f"A transitions seed ({seed['map_shuffle']}):"
+            f" {len(seed.get('transition_pairs', []))} pairs,"
+            f" {len(seed.get('one_way_transitions', {}))} one-way,"
+            f" {len(seed.get('backtrack_orbs', {}))} orbs,"
+            f" {len(seed.get('inert_transitions', []))} inert,"
+            f" starting on {seed['start_map']}.",
+            f"Chapters in it: {', '.join(seed['transition_chapters'])}.",
+            f"Spoiler: {spoiler}",
+            "Labels name each trigger by id and where it leads. Walk every",
+            "transition at least once, both ways where it is a pair: each lands",
+            "you in place at what the spoiler names, on the floor, facing in, and",
+            "not stuck. One labelled (not in seed) or (inert) does nothing.",
+            "Use each backtrack orb. Die and reload mid-map: the pairing holds.",
+            "Warp out and back: the menu lists only chapters you have been in.",
+            "Reach the goal map and finish it: the seed completes.",
+            "Say anything wrong in plain chat as you go: it is kept with the map",
+            "and where you stand, and the seed carries on. Then !pass or !fail <what>.",
+        ]))
 
 
 # How far inside its transition a map logic scenario starts, so the player

@@ -3,9 +3,10 @@
     python tools/seed_run.py --chapters 1:2
 
 Chapters are numbered in campaign order, Black Mesa Inbound being 0, so 1:2 is
-Anomalous Materials and Unforeseen Consequences. The goal chapter (Nihilanth)
-is always added. Chapters need not be marked supported yet: the generator's
-check is lifted for the run.
+Anomalous Materials and Unforeseen Consequences, and 1,5 is Anomalous
+Materials and Blast Pit. The goal chapter (Nihilanth) is always added.
+Chapters need not be marked supported yet: the generator's check is lifted for
+the run.
 
 Each run gets its own `tests/out/<runid>/` (untracked), holding:
 
@@ -19,6 +20,10 @@ Each run gets its own `tests/out/<runid>/` (untracked), holding:
 
 Then the aptest harness hosts one scenario that plays the seed (`--seed-file`),
 unless `--no-host`. Generation runs in the Archipelago source checkout's venv.
+
+`--keep <name>` also copies the slot data and the transition spoiler to
+`tests/aptest/seeds/<name>.json` and `.txt`, where `aptest --transition` plays
+the seeds it lists.
 """
 
 from __future__ import annotations
@@ -27,6 +32,7 @@ import argparse
 import datetime
 import json
 import os
+import shutil
 import subprocess
 import zipfile
 import sys
@@ -34,6 +40,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 OUT = REPO / "tests" / "out"
+KEPT = REPO / "tests" / "aptest" / "seeds"
 AP_SRC = Path("/games/Projects/Archipelago-src")
 AP_PYTHON = AP_SRC / ".venv" / "bin" / "python"
 GAME_ROOT = Path("/games/SteamLibrary/steamapps/common/Half-Life")
@@ -46,13 +53,17 @@ def half_life_chapters(data: dict) -> list[dict]:
 
 
 def pick(data: dict, spec: str) -> list[str]:
-    """Chapter names for `A:B` (inclusive) or `N`, plus the goal chapter."""
+    """Chapter names for `A:B` (inclusive) or `N`, several joined by commas,
+    in campaign order, plus the goal chapter."""
     chapters = half_life_chapters(data)
-    first, _, last = spec.partition(":")
-    lo, hi = int(first), int(last or first)
-    if not 0 <= lo <= hi < len(chapters):
-        raise SystemExit(f"--chapters {spec}: chapters run 0 to {len(chapters) - 1}")
-    names = [c["name"] for c in chapters[lo:hi + 1]]
+    chosen: set[int] = set()
+    for part in spec.split(","):
+        first, _, last = part.partition(":")
+        lo, hi = int(first), int(last or first)
+        if not 0 <= lo <= hi < len(chapters):
+            raise SystemExit(f"--chapters {spec}: chapters run 0 to {len(chapters) - 1}")
+        chosen.update(range(lo, hi + 1))
+    names = [c["name"] for i, c in enumerate(chapters) if i in chosen]
     goal = next(c["name"] for c in chapters if c["is_goal"])
     return names if goal in names else names + [goal]
 
@@ -157,8 +168,8 @@ def write_spoiler(out: Path, slot: dict, data: dict, chapters: list[str],
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument("--chapters", required=True, metavar="A:B",
-                        help="chapter range, inclusive, Black Mesa Inbound being 0")
+    parser.add_argument("--chapters", required=True, metavar="A:B[,N...]",
+                        help="chapter ranges, inclusive, Black Mesa Inbound being 0")
     parser.add_argument("--shuffle", choices=SHUFFLES, default="area")
     parser.add_argument("--difficulty", choices=("standard", "chaotic"), default="standard")
     parser.add_argument("--allow-reverse", action="store_true",
@@ -167,6 +178,8 @@ def main() -> int:
     parser.add_argument("--game-root", type=Path, default=GAME_ROOT)
     parser.add_argument("--no-host", action="store_true",
                         help="generate and write the spoiler only")
+    parser.add_argument("--keep", metavar="NAME",
+                        help="keep the seed as tests/aptest/seeds/NAME.json and .txt")
     parser.add_argument("--generate", type=Path, help=argparse.SUPPRESS)
     args = parser.parse_args()
 
@@ -203,6 +216,9 @@ def main() -> int:
              f" --difficulty {args.difficulty}"
              + (" --allow-reverse" if args.allow_reverse else "") + f" --seed {seed}")
     spoiler = write_spoiler(out, slot, data, chapters, again)
+    if args.keep:
+        shutil.copyfile(out / "slot_data.json", KEPT / f"{args.keep}.json")
+        shutil.copyfile(spoiler, KEPT / f"{args.keep}.txt")
     print(f"Run {runid}, seed {seed}: {spoiler}")
     print(f"Again: {again}")
     if args.no_host:

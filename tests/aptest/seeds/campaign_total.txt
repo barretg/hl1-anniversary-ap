@@ -1,0 +1,223 @@
+Again: python tools/seed_run.py --chapters 1:16 --shuffle total --difficulty standard --seed 1
+Chapters: Anomalous Materials, Unforeseen Consequences, Office Complex, We've Got Hostiles, Blast Pit, Power Up, On A Rail, Apprehension, Residue Processing, Questionable Ethics, Surface Tension, Forget About Freeman, Lambda Core, Xen, Gonarch's Lair, Interloper, Nihilanth
+Shuffle: total
+Start map: c1a0
+Final boss: c4a3
+Played backwards: none
+
+Pairs (either way):
+  c1a0:1         c1a0 T2   walk      at -1467 318 -186     vanilla to c1a0d
+    <> c1a0e:1        c1a0e T2   walk      at 1250 -200 -266     vanilla to c1a0b
+  c1a0a:0        c1a0a T1   scripted  at -18 2114 768       vanilla to c1a0d
+    <> c1a0e:0        c1a0e T1   scripted  at 1668 1074 594      vanilla to c1a0c
+  c1a0a:1        c1a0a T2   walk      at 1123 616 -64       vanilla to c1a0b
+    <> c1a3b:1        c1a3b T2   walk      at 192 -1028 144      vanilla to c1a3a
+  c1a0b:0        c1a0b T1   walk      at 574 984 -64        vanilla to c1a0a
+    <> c1a0c:0        c1a0c T1   walk      at 574 984 -64        vanilla to c1a1
+  c1a0b:2        c1a0b T3   walk      at 1393 -205 -287     vanilla to c1a0e
+    <> c1a1:1         c1a1 T2   walk      at 1123 616 -64       vanilla to c1a0c
+  c1a0c:1        c1a0c T2   fall      at 1668 1074 594      vanilla to c1a0e
+    <> c1a1a:0        c1a1a T1   walk      at -1353 318 -186     vanilla to c1a1f
+  c1a0d:0        c1a0d T1   scripted  at -2356 -738 -247    vanilla to c1a0a
+    <> c1a4:1         c1a4 T2   walk      at -2566 3098 -560    vanilla to c1a3
+  c1a0d:1        c1a0d T2   walk      at -1348 320 -166     vanilla to c1a0
+    <> c1a2:0         c1a2 T1   walk      at -472 -238 -444     vanilla to c1a2a
+  c1a1:0         c1a1 T1   walk      at 26 2114 768        vanilla to c1a1a
+    <> c2a2g:3        c2a2g T4   fall      at -1644 -3412 -312   vanilla to c2a2f
+  c1a1a:1        c1a1a T2   walk      at -2374 -754 -248    vanilla to c1a1
+    <> c1a3b:0        c1a3b T1   walk      at -928 -1580 368     vanilla to c1a3c
+  c1a1b:0        c1a1b T1   walk      at 1900 -1124 -168    vanilla to c1a1c
+    <> c1a3a:0        c1a3a T1   lift      at 832 -916 -758      vanilla to c1a3d
+  c1a1b:1        c1a1b T2   lift      at -806 -160 -139     vanilla to c1a1f
+    <> c1a3c:0        c1a3c T1   walk      at -1776 -774 -296    vanilla to c1a3
+  c1a1c:0        c1a1c T1   walk      at -84 -3072 -176     vanilla to c1a1b
+    <> c2a4d:0        c2a4d T1   walk      at -552 -32 232       vanilla to c2a4e
+  c1a1c:1        c1a1c T2   walk      at -1088 1268 -2996   vanilla to c1a1d
+    <> c2a4e:3        c2a4e T4   scripted  at -1536 2112 200     vanilla to c2a4f
+  c1a1c:2        c1a1c T3   walk      at -887 1413 -2664    vanilla to c1a1d
+    <> c1a2:1         c1a2 T2   scripted  at 2320 -854 -432     vanilla to c1a1c
+  c1a1c:3        c1a1c T4   scripted  at -1512 1430 -2595   vanilla to c1a2
+    <> c3a2c:0        c3a2c T1   walk      at 0 -840 -704        vanilla to c3a2d
+  c1a1d:0        c1a1d T1   walk      at 608 -564 -180      vanilla to c1a1c
+    <> c2a4c:0        c2a4c T1   walk      at -1680 -584 -392    vanilla to c2a4b
+  c1a1d:1        c1a1d T2   walk      at 796 1431 152       vanilla to c1a1c
+    <> c2a2d:0        c2a2d T1   walk      at -3208 1810 -564    vanilla to c2a2e
+  c1a1f:0        c1a1f T1   walk      at -1467 318 -186     vanilla to c1a1a
+    <> c4a1:0         c4a1 T1   teleport  at -388 176 -40       vanilla to c4a2
+  c1a1f:1        c1a1f T2   walk      at 82 -1104 -160      vanilla to c1a1b
+    <> c4a3:1         c4a3 T2   scripted  at 3208 -1514 -570    vanilla to c4a1f
+  c1a2:2         c1a2 T3   walk      at 1327 -1522 -512    vanilla to c1a2d
+    <> c3a2f:1        c3a2f T2   walk      at -328 -856 -1544    vanilla to c3a2c
+  c1a2a:0        c1a2a T1   walk      at 1128 400 192       vanilla to c1a2b
+    <> c2a4d:1        c2a4d T2   walk      at 2248 1376 -208     vanilla to c2a4c
+  c1a2a:1        c1a2a T2   walk      at -590 -112 -444     vanilla to c1a2
+    <> c1a3d:0        c1a3d T1   fall      at 1376 -1096 1152    vanilla to c1a3a
+  c1a2b:0        c1a2b T1   walk      at 1888 -608 170      vanilla to c1a2a
+    <> c2a2a:2        c2a2a T3   walk      at -3112 400 136      vanilla to c2a2b1
+  c1a2b:1        c1a2b T2   walk      at 421 -1518 202      vanilla to c1a2c
+    <> c2a2g:2        c2a2g T3   fall      at -1910 -3706 -316   vanilla to c2a2f
+  c1a2b:3        c1a2b T4   walk      at -768 -1680 64      vanilla to c1a2c
+    <> c1a4b:1        c1a4b T2   walk      at 6 813 -1243        vanilla to c1a4f
+  c1a2c:0        c1a2c T1   walk      at -932 -746 -168     vanilla to c1a2b
+    <> c1a4k:1        c1a4k T2   walk      at -2048 -2482 -3206  vanilla to c1a4
+  c1a2c:1        c1a2c T2   walk      at -361 -1621 32      vanilla to c1a2b
+    <> c1a4g:0        c1a4g T1   walk      at 2812 -1406 -2548   vanilla to c1a4j
+  c1a2d:0        c1a2d T1   walk      at 1472 -1423 -512    vanilla to c1a2
+    <> c3a2c:1        c3a2c T2   walk      at 480 750 -2112      vanilla to c3a2b
+  c1a3:0         c1a3 T1   walk      at -60 -1614 280      vanilla to c1a3c
+    <> c2a1a:0        c2a1a T1   walk      at 864 1048 400       vanilla to c2a1b
+  c1a3:1         c1a3 T2   walk      at 1074 997 64        vanilla to c1a4
+    <> c1a4g:1        c1a4g T2   walk      at -608 -1230 267     vanilla to c1a4i
+  c1a3:4         c1a3 T5   walk      at 248 -688 80        vanilla to c1a3d
+    <> c2a5x:0        c2a5x T1   walk      at -884 -1100 1040    vanilla to c2a5w
+  c1a3a:1        c1a3a T2   fall      at -480 -948 616      vanilla to c1a3b
+    <> c1a3d:1        c1a3d T2   walk      at 472 -736 812       vanilla to c1a3
+  c1a3c:1        c1a3c T2   walk      at -968 -1516 660     vanilla to c1a3b
+    <> c2a2g:1        c2a2g T2   scripted  at -54 -416 -620      vanilla to c2a2h
+  c1a3d:2        c1a3d T3   walk      at 120 -688 848       vanilla to c1a3
+    <> c2a2b1:2       c2a2b1 T3   walk      at -1736 -2670 1294   vanilla to c2a2c
+  c1a4:0         c1a4 T1   walk      at -126 -2334 -3210   vanilla to c1a4k
+    <> c1a4b:5        c1a4b T6   walk      at -636 -3563 -1278   vanilla to c1a4k
+  c1a4b:0        c1a4b T1   walk      at -2649 -786 -1022   vanilla to c1a4d
+    <> c2a2g:0        c2a2g T1   walk      at 1732 -1917 -1432   vanilla to c2a3
+  c1a4b:2        c1a4b T3   walk      at -1192 -1180 -1139  vanilla to c1a4i
+    <> c2a2a:0        c2a2a T1   walk      at 610 712 76         vanilla to c2a2b2
+  c1a4b:3        c1a4b T4   walk      at -418 -584 -1347    vanilla to c1a4i
+    <> c1a4d:1        c1a4d T2   walk      at 2638 1000 484      vanilla to c1a4b
+  c1a4b:4        c1a4b T5   walk      at -58 -1100 -951     vanilla to c1a4i
+    <> c1a4f:0        c1a4f T1   walk      at -1264 -161 1199    vanilla to c1a4b
+  c1a4d:0        c1a4d T1   walk      at 1572 975 343       vanilla to c1a4e
+    <> c2a2f:1        c2a2f T2   fall      at 198 246 -96        vanilla to c2a2g
+  c1a4d:2        c1a4d T3   walk      at 2709 -36 -1032     vanilla to c1a4e
+    <> c2a2a:1        c2a2a T2   drivable  at -2996 -344 -100    vanilla to c2a2
+  c1a4e:0        c1a4e T1   walk      at 1590 765 343       vanilla to c1a4d
+    <> c4a1:1         c4a1 T2   fall      at -2212 -1916 -68    vanilla to c3a2d
+  c1a4e:1        c1a4e T2   walk      at 1892 -408 -1024    vanilla to c1a4d
+    <> c2a5d:0        c2a5d T1   walk      at -640 1080 -1080    vanilla to c2a5e
+  c1a4i:0        c1a4i T1   walk      at -1192 -1180 -1139  vanilla to c1a4b
+    <> c1a4j:1        c1a4j T2   walk      at 376 -1104 80       vanilla to c2a1
+  c1a4i:1        c1a4i T2   walk      at -418 -584 -1347    vanilla to c1a4b
+    <> c1a4i:2        c1a4i T3   walk      at -58 -1100 -951     vanilla to c1a4b
+  c1a4i:3        c1a4i T4   walk      at -608 -1232 -2203   vanilla to c1a4g
+    <> c2a2b1:0       c2a2b1 T1   walk      at -2880 400 136      vanilla to c2a2a
+  c1a4j:0        c1a4j T1   walk      at 327 -870 748       vanilla to c1a4g
+    <> c2a3c:1        c2a3c T2   walk      at 2152 408 284       vanilla to c2a3d
+  c1a4k:0        c1a4k T1   fall      at -2664 -911 -1662   vanilla to c1a4b
+    <> c3a2f:0        c3a2f T1   fall      at -248 -1060 -1456   vanilla to c3a2c
+  c2a1:0         c2a1 T1   walk      at 112 -1320 80       vanilla to c1a4j
+    <> c4a2a:1        c4a2a T2   walk      at -1140 1584 -420    vanilla to c4a2b
+  c2a1:1         c2a1 T2   walk      at 2120 -1672 80      vanilla to c2a2
+    <> c4a2:1         c4a2 T2   fall      at 2808 40 1700       vanilla to c4a1
+  c2a1:2         c2a1 T3   walk      at -504 1424 -128     vanilla to c2a1b
+    <> c3a2c:3        c3a2c T4   walk      at -248 -1060 -1616   vanilla to c3a2f
+  c2a1b:0        c2a1b T1   walk      at 992 1640 400       vanilla to c2a1a
+    <> c2a2d:1        c2a2d T2   walk      at 3604 2508 -272     vanilla to c2a2c
+  c2a1b:1        c2a1b T2   walk      at -872 1424 -128     vanilla to c2a1
+    <> c2a2b1:1       c2a2b1 T2   drivable  at -1452 -2374 1092   vanilla to c2a2c
+  c2a2:0         c2a2 T1   walk      at -2460 -2216 -1272  vanilla to c2a1
+    <> c3a2b:3        c3a2b T4   teleport  at -400 640 168       vanilla to c3a2c
+  c2a2:1         c2a2 T2   walk      at -1096 -1564 -1904  vanilla to c2a2a
+    <> c2a4f:1        c2a4f T2   walk      at 8 576 136          vanilla to c2a4e
+  c2a2b2:0       c2a2b2 T1   walk      at 378 840 76         vanilla to c2a2a
+    <> c3a2c:6        c3a2c T7   walk      at 1488 -1056 -1364   vanilla to c3a2f
+  c2a2c:0        c2a2c T1   drivable  at -1452 -2038 1092   vanilla to c2a2b1
+    <> c3a1:0         c3a1 T1   walk      at -2008 12 152       vanilla to c3a1a
+  c2a2c:1        c2a2c T2   walk      at -2012 -2666 1272   vanilla to c2a2b1
+    <> c3a2b:1        c3a2b T2   walk      at 360 832 704        vanilla to c3a2c
+  c2a2c:2        c2a2c T3   walk      at -1004 -424 1076    vanilla to c2a2d
+    <> c2a3b:0        c2a3b T1   walk      at 1504 1758 938      vanilla to c2a3a
+  c2a2e:0        c2a2e T1   walk      at -56 2382 -564      vanilla to c2a2d
+    <> c2a5c:0        c2a5c T1   walk      at -116 -680 -180     vanilla to c2a5d
+  c2a2e:1        c2a2e T2   walk      at -524 -2836 560     vanilla to c2a2f
+    <> c3a2b:0        c3a2b T1   walk      at -1192 2 -464       vanilla to c3a2a
+  c2a2f:0        c2a2f T1   drivable  at -3000 -972 -160    vanilla to c2a2e
+    <> c2a4b:1        c2a4b T2   walk      at -424 -2624 -392    vanilla to c2a4c
+  c2a2f:2        c2a2f T3   walk      at 464 540 -100       vanilla to c2a2g
+    <> c2a5c:1        c2a5c T2   scripted  at 1544 -48 -80       vanilla to c2a5b
+  c2a2h:0        c2a2h T1   scripted  at -54 -416 -620      vanilla to c2a2g
+    <> c3a2c:5        c3a2c T6   walk      at 1488 -944 -1364    vanilla to c3a2b
+  c2a3:0         c2a3 T1   walk      at -558 62 576        vanilla to c2a3a
+    <> c2a5:0         c2a5 T1   walk      at 1848 1048 136      vanilla to c2a4g
+  c2a3:1         c2a3 T2   walk      at -20 1740 1580      vanilla to c2a2g
+    <> c2a3b:1        c2a3b T2   walk      at -640 2152 1176     vanilla to c2a3c
+  c2a3a:0        c2a3a T1   walk      at -498 -106 576      vanilla to c2a3
+    <> c3a2c:4        c3a2c T5   walk      at 48 -1096 -1768     vanilla to c3a2d
+  c2a3a:1        c2a3a T2   walk      at 1504 1698 966      vanilla to c2a3b
+    <> c2a5a:1        c2a5a T2   walk      at 800 1148 840       vanilla to c2a5x
+  c2a3c:0        c2a3c T1   walk      at 3540 1576 700      vanilla to c2a3b
+    <> c4a1f:1        c4a1f T2   scripted  at 2198 -2345 924     vanilla to c4a3
+  c2a3d:0        c2a3d T1   walk      at 2256 408 284       vanilla to c2a3c
+    <> c4a1e:1        c4a1e T2   scripted  at 1808 -1368 928     vanilla to c4a1f
+  c2a3d:1        c2a3d T2   scripted  at -2152 -688 852     vanilla to c2a3e
+    <> c4a2a:0        c4a2a T1   walk      at 2852 -1464 264     vanilla to c4a2
+  c2a3e:0        c2a3e T1   walk      at -2655 128 191      vanilla to c2a4
+    <> c3a1b:0        c3a1b T1   scripted  at -656 1494 -129     vanilla to c3a1a
+  c2a3e:1        c2a3e T2   scripted  at 1612 -2640 2664    vanilla to c2a3d
+    <> c2a5a:0        c2a5a T1   walk      at -1068 824 840      vanilla to c2a5b
+  c2a4:0         c2a4 T1   walk      at -182 736 138       vanilla to c2a4a
+    <> c2a5b:0        c2a5b T1   walk      at 84 1104 -88        vanilla to c2a5a
+  c2a4:1         c2a4 T2   fall      at -1511 16 896       vanilla to c2a3e
+    <> c3a2:0         c3a2 T1   fall      at -1008 1152 -250    vanilla to c3a2a
+  c2a4a:0        c2a4a T1   walk      at 104 -1716 128      vanilla to c2a4
+    <> c2a4e:2        c2a4e T3   walk      at 0 -1240 184        vanilla to c2a4g
+  c2a4a:1        c2a4a T2   walk      at -1408 -356 -160    vanilla to c2a4b
+    <> c4a1b:0        c4a1b T1   fall      at -344 -3416 176     vanilla to c4a1a
+  c2a4b:0        c2a4b T1   walk      at 1196 144 -120      vanilla to c2a4a
+    <> c3a1a:1        c3a1a T2   scripted  at -2880 2078 919     vanilla to c3a1b
+  c2a4c:1        c2a4c T2   walk      at -48 -2776 -1328    vanilla to c2a4d
+    <> c2a5w:1        c2a5w T2   walk      at -2286 -784 320     vanilla to c2a5
+  c2a4e:0        c2a4e T1   walk      at 1464 -32 80        vanilla to c2a4d
+    <> c2a5:1         c2a5 T2   walk      at 1322 -3624 -1056   vanilla to c2a5w
+  c2a4e:1        c2a4e T2   walk      at -296 1888 304      vanilla to c2a4f
+    <> c3a2b:2        c3a2b T3   walk      at -184 784 692       vanilla to c3a2c
+  c2a4f:0        c2a4f T1   walk      at 960 200 176        vanilla to c2a4e
+    <> c3a2:1         c3a2 T2   lift      at 1952 288 360       vanilla to c3a2e
+  c2a4g:0        c2a4g T1   walk      at 0 -936 184         vanilla to c2a4e
+    <> c2a5g:0        c2a5g T1   walk      at 2574 2360 -1812    vanilla to c3a1
+  c2a4g:1        c2a4g T2   walk      at -1280 -2136 168    vanilla to c2a5
+    <> c3a1a:0        c3a1a T1   fall      at -2064 1284 720     vanilla to c3a1
+  c2a5b:1        c2a5b T2   scripted  at -2056 2432 64      vanilla to c2a5c
+    <> c3a2d:0        c3a2d T1   walk      at 0 -696 -708        vanilla to c3a2c
+  c2a5d:1        c2a5d T2   fall      at -108 -684 28       vanilla to c2a5c
+    <> c4a1d:0        c4a1d T1   walk      at 1052 -1216 -396    vanilla to c4a1e
+  c2a5e:0        c2a5e T1   walk      at -2496 -1080 -2168  vanilla to c2a5d
+    <> c3a2f:2        c3a2f T3   walk      at 416 656 -1748      vanilla to c3a2c
+  c2a5e:1        c2a5e T2   walk      at -808 -2448 -1584   vanilla to c2a5f
+    <> c3a2e:1        c3a2e T2   scripted  at 1860 740 2300      vanilla to c3a1b
+  c2a5f:0        c2a5f T1   walk      at 648 2672 -1584     vanilla to c2a5e
+    <> c4a1b:1        c4a1b T2   scripted  at -760 1508 236      vanilla to c4a1c
+  c2a5f:1        c2a5f T2   walk      at -761 366 -1762     vanilla to c2a5g
+    <> c4a2b:0        c4a2b T1   fall      at 12 -420 764        vanilla to c4a2a
+  c2a5g:1        c2a5g T2   walk      at 1182 -2471 -1762   vanilla to c2a5f
+    <> c3a1b:1        c3a1b T2   scripted  at 868 -524 -132      vanilla to c3a2e
+  c2a5w:0        c2a5w T1   walk      at -884 362 960       vanilla to c2a5x
+    <> c3a1:1         c3a1 T2   walk      at -44 -955 672       vanilla to c3a1b
+  c2a5w:2        c2a5w T3   walk      at 536 328 976        vanilla to c2a5x
+    <> c4a1c:1        c4a1c T2   walk      at -1066 -1466 -348   vanilla to c4a1b
+  c2a5x:1        c2a5x T2   walk      at 450 -1087 976      vanilla to c2a5w
+    <> c4a1c:0        c4a1c T1   fall      at 200 -2416 -552     vanilla to c4a1d
+  c2a5x:2        c2a5x T3   walk      at 2448 -796 528      vanilla to c2a5a
+    <> c3a2c:2        c3a2c T3   walk      at 24 -1096 -1768     vanilla to c3a2b
+  c3a1:2         c3a1 T3   walk      at 834 1040 688       vanilla to c2a5g
+    <> c4a1a:1        c4a1a T2   scripted  at 1782 -2038 724     vanilla to c4a1b
+  c3a2a:0        c3a2a T1   walk      at -1020 2 -464       vanilla to c3a2b
+    <> c4a1e:0        c4a1e T1   walk      at 1388 -1488 -396    vanilla to c4a1d
+  c3a2a:1        c3a2a T2   lift      at -1784 -384 1064    vanilla to c3a2
+    <> c4a2b:1        c4a2b T2   teleport  at 68 592 -632        vanilla to c4a1a
+  c3a2d:1        c3a2d T2   scripted  at 1144 268 -198      vanilla to c4a1
+    <> c4a1a:0        c4a1a T1   fall      at -1476 -1844 3156   vanilla to c4a2b
+  c3a2e:0        c3a2e T1   walk      at 1952 420 192       vanilla to c3a2
+    <> c4a1f:0        c4a1f T1   walk      at -800 1520 432      vanilla to c4a1e
+  c4a1d:1        c4a1d T2   walk      at 132 -1868 52       vanilla to c4a1c
+    <> c4a2:0         c4a2 T1   walk      at -1576 676 -16      vanilla to c4a2a
+
+One way (exit > arrival):
+  c1a3:3         c1a3 T4   walk      at 472 -604 -16       vanilla to c1a3d
+    >  c3a2c:4        c3a2c T5   walk      at 48 -1096 -1768     vanilla to c3a2d
+
+Backtrack orbs (at > leads to):
+  c3a2c:4        c3a2c T5   walk      at 48 -1096 -1768     vanilla to c3a2d
+    >  c1a3:3         c1a3 T4   walk      at 472 -604 -16       vanilla to c1a3d
+
+Inert (does nothing):
+  c1a0:0         c1a0 T1   scripted  at 425 319 -95        vanilla to c0a0e

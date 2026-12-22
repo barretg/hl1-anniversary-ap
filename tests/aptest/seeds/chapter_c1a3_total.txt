@@ -1,0 +1,39 @@
+Again: python tools/seed_run.py --chapters 1,4 --shuffle total --difficulty standard --seed 1
+Chapters: Anomalous Materials, We've Got Hostiles, Nihilanth
+Shuffle: total
+Start map: c1a0
+Final boss: c4a3
+Played backwards: none
+
+Pairs (either way):
+  c1a0:1         c1a0 T2   walk      at -1467 318 -186     vanilla to c1a0d
+    <> c1a0a:0        c1a0a T1   scripted  at -18 2114 768       vanilla to c1a0d
+  c1a0a:1        c1a0a T2   walk      at 1123 616 -64       vanilla to c1a0b
+    <> c1a0d:1        c1a0d T2   walk      at -1348 320 -166     vanilla to c1a0
+  c1a0b:0        c1a0b T1   walk      at 574 984 -64        vanilla to c1a0a
+    <> c1a0e:0        c1a0e T1   scripted  at 1668 1074 594      vanilla to c1a0c
+  c1a0b:2        c1a0b T3   walk      at 1393 -205 -287     vanilla to c1a0e
+    <> c1a3:2         c1a3 T3   walk      at -74 1580 543       vanilla to c1a2b
+  c1a0d:0        c1a0d T1   scripted  at -2356 -738 -247    vanilla to c1a0a
+    <> c1a3c:1        c1a3c T2   walk      at -968 -1516 660     vanilla to c1a3b
+  c1a0e:1        c1a0e T2   walk      at 1250 -200 -266     vanilla to c1a0b
+    <> c1a3c:0        c1a3c T1   walk      at -1776 -774 -296    vanilla to c1a3
+  c1a3:0         c1a3 T1   walk      at -60 -1614 280      vanilla to c1a3c
+    <> c1a3d:2        c1a3d T3   walk      at 120 -688 848       vanilla to c1a3
+  c1a3:1         c1a3 T2   walk      at 1074 997 64        vanilla to c1a4
+    <> c1a3d:1        c1a3d T2   walk      at 472 -736 812       vanilla to c1a3
+  c1a3:3         c1a3 T4   walk      at 472 -604 -16       vanilla to c1a3d
+    <> c1a3:4         c1a3 T5   walk      at 248 -688 80        vanilla to c1a3d
+  c1a3a:0        c1a3a T1   lift      at 832 -916 -758      vanilla to c1a3d
+    <> c1a3b:0        c1a3b T1   walk      at -928 -1580 368     vanilla to c1a3c
+  c1a3a:1        c1a3a T2   fall      at -480 -948 616      vanilla to c1a3b
+    <> c4a3:1         c4a3 T2   scripted  at 3208 -1514 -570    vanilla to c4a1f
+  c1a3b:1        c1a3b T2   walk      at 192 -1028 144      vanilla to c1a3a
+    <> c1a3d:0        c1a3d T1   fall      at 1376 -1096 1152    vanilla to c1a3a
+
+One way (exit > arrival):
+
+Backtrack orbs (at > leads to):
+
+Inert (does nothing):
+  c1a0:0         c1a0 T1   scripted  at 425 319 -95        vanilla to c0a0e

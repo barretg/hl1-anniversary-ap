@@ -33,7 +33,7 @@ from .data import (
 )
 from .locations import HalfLifeLocation, location_table, locations_by_map, weapon_sources
 from .options import GenerationDifficulty, LogicDifficulty, MapShuffle
-from .rules import all_of, always_items, gate_conditions, group_items, location_rule
+from .rules import all_of, always_items, gate_conditions, location_rule
 
 if TYPE_CHECKING:
     from . import HalfLifeWorld
@@ -253,11 +253,12 @@ def locked_needs(world: "HalfLifeWorld", map_name: str) -> list[set[str]]:
     chapter = CHAPTERS_BY_KEY[MAP_CHAPTER[map_name]]
     needs: list[set[str]] = []
     for gates in (chapter["gates"], chapter.get("map_gates", {}).get(map_name, {})):
-        keys = [("always", k) for k in gates.get("always", [])]
+        keys = list(gates.get("always", []))
         if world.options.logic_difficulty.value == LogicDifficulty.option_strict:
-            keys += [("strict", k) for k in gates.get("strict", [])]
-        for kind, key in keys:
-            items = always_items(world, key) if kind == "always" else group_items(world, key)
+            keys += gates.get("strict", [])
+        for key in keys:
+            # A strict gate can name equipment as well as a group.
+            items = always_items(world, key)
             if items and all(i in locked for i in items):
                 needs.append(set().union(*(locked[i] for i in items)))
     return needs

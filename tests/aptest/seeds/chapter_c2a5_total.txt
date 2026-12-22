@@ -1,0 +1,37 @@
+Again: python tools/seed_run.py --chapters 1,11 --shuffle total --difficulty standard --seed 1
+Chapters: Anomalous Materials, Surface Tension, Nihilanth
+Shuffle: total
+Start map: c1a0
+Final boss: c4a3
+Played backwards: none
+
+Pairs (either way):
+  c1a0a:1        c1a0a T2   walk      at 1123 616 -64       vanilla to c1a0b
+    <> c1a0e:1        c1a0e T2   walk      at 1250 -200 -266     vanilla to c1a0b
+  c1a0b:0        c1a0b T1   walk      at 574 984 -64        vanilla to c1a0a
+    <> c1a0e:0        c1a0e T1   scripted  at 1668 1074 594      vanilla to c1a0c
+  c1a0b:2        c1a0b T3   walk      at 1393 -205 -287     vanilla to c1a0e
+    <> c2a5w:1        c2a5w T2   walk      at -2286 -784 320     vanilla to c2a5
+  c2a5:0         c2a5 T1   walk      at 1848 1048 136      vanilla to c2a4g
+    <> c2a5d:0        c2a5d T1   walk      at -640 1080 -1080    vanilla to c2a5e
+  c2a5:1         c2a5 T2   walk      at 1322 -3624 -1056   vanilla to c2a5w
+    <> c2a5c:1        c2a5c T2   scripted  at 1544 -48 -80       vanilla to c2a5b
+  c2a5a:0        c2a5a T1   walk      at -1068 824 840      vanilla to c2a5b
+    <> c2a5g:1        c2a5g T2   walk      at 1182 -2471 -1762   vanilla to c2a5f
+  c2a5b:0        c2a5b T1   walk      at 84 1104 -88        vanilla to c2a5a
+    <> c2a5f:1        c2a5f T2   walk      at -761 366 -1762     vanilla to c2a5g
+  c2a5b:1        c2a5b T2   scripted  at -2056 2432 64      vanilla to c2a5c
+    <> c2a5e:0        c2a5e T1   walk      at -2496 -1080 -2168  vanilla to c2a5d
+  c2a5c:0        c2a5c T1   walk      at -116 -680 -180     vanilla to c2a5d
+    <> c4a3:1         c4a3 T2   scripted  at 3208 -1514 -570    vanilla to c4a1f
+  c2a5d:1        c2a5d T2   fall      at -108 -684 28       vanilla to c2a5c
+    <> c2a5e:1        c2a5e T2   walk      at -808 -2448 -1584   vanilla to c2a5f
+  c2a5f:0        c2a5f T1   walk      at 648 2672 -1584     vanilla to c2a5e
+    <> c2a5g:0        c2a5g T1   walk      at 2574 2360 -1812    vanilla to c3a1
+
+One way (exit > arrival):
+
+Backtrack orbs (at > leads to):
+
+Inert (does nothing):
+  c1a0:0         c1a0 T1   scripted  at 425 319 -95        vanilla to c0a0e
