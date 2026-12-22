@@ -69,9 +69,10 @@ def pick(data: dict, spec: str) -> list[str]:
 
 
 def write_yaml(path: Path, chapters: list[str], shuffle: str, difficulty: str,
-               reverse: bool) -> None:
+               reverse: bool, equipment: bool) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     listed = "".join(f"      - {json.dumps(name)}\n" for name in chapters)
+    shuffled = "true" if equipment else "false"
     path.write_text(
         "name: Tester\n"
         "game: Half-Life\n"
@@ -80,6 +81,9 @@ def write_yaml(path: Path, chapters: list[str], shuffle: str, difficulty: str,
         f"  map_shuffle: {shuffle}\n"
         f"  generation_difficulty: {difficulty}\n"
         f"  allow_reverse: {'true' if reverse else 'false'}\n"
+        f"  shuffle_hev_suit: {shuffled}\n"
+        f"  shuffle_longjump: {shuffled}\n"
+        f"  shuffle_flashlight: {shuffled}\n"
         "  half_life_chapters:\n" + listed,
         encoding="utf-8")
 
@@ -174,6 +178,8 @@ def main() -> int:
     parser.add_argument("--difficulty", choices=("standard", "chaotic"), default="standard")
     parser.add_argument("--allow-reverse", action="store_true",
                         help="any way in or out of each map on the route, forwards or back")
+    parser.add_argument("--shuffle-equipment", action="store_true",
+                        help="shuffle the suit, the long jump and the flashlight")
     parser.add_argument("--seed", type=int, help="Archipelago seed number")
     parser.add_argument("--game-root", type=Path, default=GAME_ROOT)
     parser.add_argument("--no-host", action="store_true",
@@ -192,7 +198,7 @@ def main() -> int:
     runid = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
     out = OUT / runid
     write_yaml(out / "players" / "half_life.yaml", chapters, args.shuffle, args.difficulty,
-               args.allow_reverse)
+               args.allow_reverse, args.shuffle_equipment)
     command = [str(AP_PYTHON), str(Path(__file__).resolve()), "--chapters", args.chapters,
                "--generate", str(out)]
     if args.seed is not None:
@@ -214,7 +220,8 @@ def main() -> int:
     seed = (out / "seed.txt").read_text(encoding="utf-8").strip()
     again = (f"python tools/seed_run.py --chapters {args.chapters} --shuffle {args.shuffle}"
              f" --difficulty {args.difficulty}"
-             + (" --allow-reverse" if args.allow_reverse else "") + f" --seed {seed}")
+             + (" --allow-reverse" if args.allow_reverse else "")
+             + (" --shuffle-equipment" if args.shuffle_equipment else "") + f" --seed {seed}")
     spoiler = write_spoiler(out, slot, data, chapters, again)
     if args.keep:
         shutil.copyfile(out / "slot_data.json", KEPT / f"{args.keep}.json")

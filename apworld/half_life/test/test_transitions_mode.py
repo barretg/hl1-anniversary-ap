@@ -19,6 +19,12 @@ SUPPORTED = {"half_life": [
     "Anomalous Materials", "Unforeseen Consequences", "Office Complex",
     "We've Got Hostiles", "Power Up", "Nihilanth"],
     "opposing_force": [], "blue_shift": []}
+CAMPAIGN = [
+    "Anomalous Materials", "Unforeseen Consequences", "Office Complex",
+    "We've Got Hostiles", "Blast Pit", "Power Up", "On A Rail", "Apprehension",
+    "Residue Processing", "Questionable Ethics", "Surface Tension",
+    "Forget About Freeman", "Lambda Core", "Xen", "Gonarch's Lair", "Interloper",
+    "Nihilanth"]
 
 
 class TransitionsTestBase(HalfLifeTestBase):
@@ -26,14 +32,20 @@ class TransitionsTestBase(HalfLifeTestBase):
     shuffle = "total"
     difficulty = "standard"
     reverse = False
+    # The suit, the long jump and the flashlight are in the pool.
+    equipment = False
 
     def setUp(self) -> None:
-        patch = mock.patch.dict("worlds.half_life.SUPPORTED_CHAPTER_NAMES", SUPPORTED)
+        supported = dict(SUPPORTED, half_life=sorted(set(SUPPORTED["half_life"] + self.chapters)))
+        patch = mock.patch.dict("worlds.half_life.SUPPORTED_CHAPTER_NAMES", supported)
         patch.start()
         self.addCleanup(patch.stop)
         self.options = {"progression_mode": "transitions", "map_shuffle": self.shuffle,
                         "generation_difficulty": self.difficulty,
                         "allow_reverse": self.reverse,
+                        "shuffle_hev_suit": self.equipment,
+                        "shuffle_longjump": self.equipment,
+                        "shuffle_flashlight": self.equipment,
                         "half_life_chapters": self.chapters}
         super().setUp()
 
@@ -118,6 +130,55 @@ class TestSeveralChaotic(TransitionsTestBase):
     chapters = SEVERAL
     shuffle = "total"
     difficulty = "chaotic"
+
+
+class TestSeveralTotalEquipment(TransitionsTestBase):
+    chapters = SEVERAL
+    equipment = True
+
+
+class TestCampaignArea(TransitionsTestBase):
+    chapters = CAMPAIGN
+    shuffle = "area"
+
+
+class TestCampaignTotal(TransitionsTestBase):
+    chapters = CAMPAIGN
+
+
+class EquipmentInThePool:
+    def test_equipment_is_shuffled(self) -> None:
+        self.assertEqual(self.world.fill_slot_data()["shuffled_equipment"],
+                         ["Flashlight", "HEV Suit", "Long Jump Module"])
+
+
+class TestCampaignAreaEquipment(EquipmentInThePool, TransitionsTestBase):
+    chapters = CAMPAIGN
+    shuffle = "area"
+    equipment = True
+
+
+class TestCampaignChapterMapsEquipment(EquipmentInThePool, TransitionsTestBase):
+    chapters = CAMPAIGN
+    shuffle = "chapter_maps"
+    equipment = True
+
+
+class TestCampaignTotalEquipment(EquipmentInThePool, TransitionsTestBase):
+    chapters = CAMPAIGN
+    equipment = True
+
+
+class TestCampaignTotalReverseEquipment(EquipmentInThePool, TransitionsTestBase):
+    chapters = CAMPAIGN
+    reverse = True
+    equipment = True
+
+
+class TestCampaignChaoticEquipment(EquipmentInThePool, TransitionsTestBase):
+    chapters = CAMPAIGN
+    difficulty = "chaotic"
+    equipment = True
 
 
 class TestTrackerRebuildsThePairs(TransitionsTestBase):

@@ -252,6 +252,7 @@ def test_kept_seeds_name_real_transitions_and_cover_their_chapters(data) -> None
         assert len(pairs + ways) == len(set(pairs + ways)), name
         assert seed["progression_mode"] == "transitions", name
         assert chapter_of[seed["start_map"]] in seed["transition_chapters"], name
+        assert bool(seed["shuffled_equipment"]) == name.endswith("_equipment"), name
         if name.startswith("chapter_"):
             key = name[len("chapter_"):-len("_total")]
             assert key in seed["transition_chapters"], name

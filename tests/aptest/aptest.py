@@ -2413,6 +2413,9 @@ CAMPAIGN_SEEDS = [
     ("campaign_total", "total"),
     ("campaign_area_reverse", "area, reverse allowed"),
     ("campaign_total_chaotic", "total, chaotic"),
+    ("campaign_area_equipment", "area, equipment shuffled"),
+    ("campaign_total_equipment", "total, equipment shuffled"),
+    ("campaign_total_chaotic_equipment", "total, chaotic, equipment shuffled"),
 ]
 
 
@@ -2442,6 +2445,7 @@ def kept_seed_scenario(name: str, title: str) -> Scenario:
             f" {len(seed.get('inert_transitions', []))} inert,"
             f" starting on {seed['start_map']}.",
             f"Chapters in it: {', '.join(seed['transition_chapters'])}.",
+            f"Shuffled equipment: {', '.join(seed['shuffled_equipment']) or 'none'}.",
             f"Spoiler: {spoiler}",
             "Labels name each trigger by id and where it leads. Walk every",
             "transition at least once, both ways where it is a pair: each lands",
