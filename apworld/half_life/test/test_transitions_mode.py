@@ -181,35 +181,82 @@ class TestCampaignChaoticEquipment(EquipmentInThePool, TransitionsTestBase):
     equipment = True
 
 
-class TestTrackerRebuildsThePairs(TransitionsTestBase):
+def tracker_rebuild(test: HalfLifeTestBase):
+    """The world Universal Tracker makes from the seed's slot data, every option
+    of its own left at the default."""
+    from argparse import Namespace
+
+    from BaseClasses import CollectionState, MultiWorld
+    from test.general import gen_steps
+    from worlds import AutoWorld
+
+    multiworld = MultiWorld(1)
+    multiworld.game[1] = test.game
+    multiworld.player_name = {1: "Tester"}
+    multiworld.set_seed(12345)
+    args = Namespace()
+    for name, option in test.world.options_dataclass.type_hints.items():
+        setattr(args, name, {1: option.from_any(option.default)})
+    multiworld.set_options(args)
+    multiworld.re_gen_passthrough = {test.game: test.world.fill_slot_data()}
+    multiworld.state = CollectionState(multiworld)
+    for step in gen_steps:
+        if step == "pre_fill":
+            break
+        AutoWorld.call_all(multiworld, step)
+    return multiworld.worlds[1]
+
+
+def in_logic(world, names: list[str]) -> set[str]:
+    """What a player holding exactly these items can reach."""
+    from BaseClasses import CollectionState
+
+    state = CollectionState(world.multiworld)
+    for name in names:
+        state.collect(world.create_item(name), prevent_sweep=True)
+    state.sweep_for_advancements()
+    return {loc.name for loc in world.multiworld.get_locations(1) if loc.can_reach(state)}
+
+
+class TrackerLogicMatches:
+    """The rebuilt world agrees with the seed as its items come in one by one."""
+
+    def test_the_tracker_has_the_same_logic(self) -> None:
+        again = tracker_rebuild(self)
+        self.assertEqual(again.available_item_names, self.world.available_item_names)
+        self.assertEqual(again.vanilla_placements, self.world.vanilla_placements)
+        items = sorted(i.name for i in self.multiworld.itempool if i.advancement)
+        for held in range(len(items) + 1):
+            self.assertEqual(in_logic(again, items[:held]),
+                             in_logic(self.world, items[:held]), items[:held])
+
+
+class TestTrackerRebuildsThePairs(TrackerLogicMatches, TransitionsTestBase):
     chapters = SEVERAL
     shuffle = "total"
 
     def test_passthrough_connects_the_same_way(self) -> None:
-        from test.general import gen_steps
-        from BaseClasses import MultiWorld
-        from argparse import Namespace
-        from worlds import AutoWorld
-
-        slot = self.world.fill_slot_data()
-        multiworld = MultiWorld(1)
-        multiworld.game[1] = self.game
-        multiworld.player_name = {1: "Tester"}
-        multiworld.set_seed(12345)
-        args = Namespace()
-        for name, option in self.world.options_dataclass.type_hints.items():
-            setattr(args, name, {1: option.from_any(option.default)})
-        multiworld.set_options(args)
-        multiworld.re_gen_passthrough = {self.game: slot}
-        for step in gen_steps:
-            if step == "pre_fill":
-                break
-            AutoWorld.call_all(multiworld, step)
-        again = multiworld.worlds[1]
+        again = tracker_rebuild(self)
         self.assertEqual(again.transition_plan.start_map, self.plan.start_map)
         mine = {tid: e.connected_region.name for tid, e in self.world.transition_exits.items()}
         theirs = {tid: e.connected_region.name for tid, e in again.transition_exits.items()}
         self.assertEqual(mine, theirs)
+
+
+class TestTrackerCampaignEquipment(TrackerLogicMatches, TransitionsTestBase):
+    chapters = CAMPAIGN
+    shuffle = "total"
+    equipment = True
+
+
+class TestTrackerHubLoose(TrackerLogicMatches, HalfLifeTestBase):
+    options = {"logic_difficulty": "loose", "shuffle_hev_suit": True,
+               "shuffle_longjump": True, "shuffle_flashlight": True}
+
+
+class TestTrackerHubStrict(TrackerLogicMatches, HalfLifeTestBase):
+    options = {"logic_difficulty": "strict", "shuffle_hev_suit": False,
+               "shuffle_longjump": False, "shuffle_flashlight": False}
 
 
 class TestWayBack(unittest.TestCase):

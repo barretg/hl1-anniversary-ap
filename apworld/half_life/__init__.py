@@ -94,6 +94,7 @@ from .options import (
     IncludeHalfLife,
     IncludeMicrowave,
     IncludeOpposingForce,
+    LogicDifficulty,
     MapShuffle,
     MeleeThrow,
     MissionsRequired,
@@ -299,6 +300,19 @@ class HalfLifeWorld(World):
         """
         return slot_data
 
+    def restore_logic_options(self, slot_data: dict[str, Any]) -> None:
+        """Take the options logic reads from the real seed, for the tracker.
+
+        A YAML can leave any of them random, so the tracker's own roll may not
+        be the seed's. A key an older seed did not send keeps the YAML's value.
+        """
+        for name in (*OPTIONAL_ITEM_NAMES.values(), *ABILITY_ITEM_NAMES.values()):
+            if name in slot_data:
+                getattr(self.options, name).value = int(slot_data[name])
+        if "logic_difficulty" in slot_data:
+            self.options.logic_difficulty.value = LogicDifficulty.options[
+                slot_data["logic_difficulty"]]
+
     def validate_map_options(self) -> None:
         """Settle the Map Randomization group before anything reads it.
 
@@ -359,6 +373,8 @@ class HalfLifeWorld(World):
 
     def generate_early(self) -> None:
         passthrough = self.tracker_passthrough
+        if passthrough:
+            self.restore_logic_options(passthrough)
 
         # Which games are in. Half-Life comes back on when nothing is, since a
         # seed needs something to play. Under the tracker, the seed's own list;
@@ -708,6 +724,8 @@ class HalfLifeWorld(World):
             # Logic only, for Universal Tracker: whether killing an ally for
             # their weapon counts toward its check.
             "ally_weapon_drops": self.ally_weapon_drops,
+            # The same: which set of gates the seed was filled against.
+            "logic_difficulty": self.options.logic_difficulty.current_key,
             # Unshuffled equipment that is a real item at its vanilla location,
             # so the client must gate its pickup like any other. Seeds from
             # before this existed left the long jump module ungated instead.
