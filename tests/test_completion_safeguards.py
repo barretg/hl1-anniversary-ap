@@ -78,6 +78,7 @@ def lifted_context():
     ctx.completed_missions = set()
     ctx.played_missions = set()
     ctx.legacy_sent = set()
+    ctx.announced = set()
     ctx.goal_sent = False
     ctx.state_slot = ""
     ctx.checked_locations = set()
